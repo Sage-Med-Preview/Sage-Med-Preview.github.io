@@ -73,6 +73,61 @@
     <div><dt>Hospitals and institutions in the private evaluation</dt><dd>14</dd></div>
   </dl>
 </section>
+
+<!-- Sage-Med citation -->
+<section id="citation" class="content-width" aria-labelledby="citation-title"
+         style="border-top:1px solid var(--line,#dce4ef); padding-block:clamp(32px,5vw,64px); scroll-margin-top:90px">
+  <div class="evaluation-heading" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;margin:0 0 20px">
+    <h2 id="citation-title" style="margin:0">Citation</h2>
+    <button type="button" class="resource primary" id="copy-bibtex"
+            style="font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:42px">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="8" y="8" width="13" height="13" rx="2"/>
+        <path d="M16 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h1"/>
+      </svg>
+      <span aria-live="polite">Copy BibTeX</span>
+    </button>
+  </div>
+  <pre tabindex="0" aria-label="Sage-Med BibTeX" style="margin:0;padding:clamp(14px,2.5vw,26px);background:#f6f9fd;border:1px solid var(--line,#dce4ef);border-radius:12px;color:#21334d;white-space:pre-wrap;overflow-wrap:anywhere;font:clamp(12px,1.2vw,14px)/1.8 ui-monospace,SFMono-Regular,Consolas,monospace"><code id="sage-bibtex" style="font:inherit;color:inherit;background:transparent;padding:0;white-space:inherit"><span style="color:var(--blue, #1959ad)">@misc</span>{hu2026sagemed,
+<span style="color:var(--blue, #1959ad)">  title</span>        = {{Sage-Med}: Scaling Medical Multimodal Intelligence},
+<span style="color:var(--blue, #1959ad)">  author</span>       = {Hu, Ming and Tang, Cheng and Li, Wei and
+                  Li, Rongbin and Tang, Feilong and others},
+<span style="color:var(--blue, #1959ad)">  year</span>         = {2026},
+<span style="color:var(--blue, #1959ad)">  howpublished</span> = {arXiv:2611.34575},
+<span style="color:var(--blue, #1959ad)">  doi</span>          = {10.48550/arXiv.2611.34575},
+<span style="color:var(--blue, #1959ad)">  url</span>          = {https://arxiv.org/abs/2611.34575}
+}</code></pre>
+</section>
+<script>
+(() => {
+  const button = document.getElementById('copy-bibtex');
+  const label = button.querySelector('span');
+  const code = document.getElementById('sage-bibtex');
+  let reset;
+  button.addEventListener('click', async () => {
+    clearTimeout(reset);
+    let copied = false;
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      copied = true;
+    } catch {
+      // Local files and some browsers may block the Clipboard API.
+      const range = document.createRange();
+      range.selectNodeContents(code);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      try { copied = document.execCommand('copy'); } catch {}
+      if (copied) selection.removeAllRanges();
+    }
+    label.textContent = copied ? 'Copied!' : 'Selected — copy manually';
+    reset = setTimeout(() => { label.textContent = 'Copy BibTeX'; }, copied ? 2000 : 5000);
+  });
+})();
+</script>
+<!-- End Sage-Med citation -->
+
+  
 </main><footer class="site-footer">
   <div class="wrap footer-inner">
     <div class="footer-contact"><strong>Contact us</strong><a href="mailto:huming@pjlab.org.cn">huming@pjlab.org.cn</a></div>
